@@ -1,0 +1,24 @@
+@Integration.Api_HostAddress = http://localhost:5201
+
+GET {{Integration.Api_HostAddress}}/health
+
+###
+
+GET {{Integration.Api_HostAddress}}/api/connectors
+
+###
+
+POST {{Integration.Api_HostAddress}}/api/jobs/product-sync
+Content-Type: application/json
+
+{
+  "connectorName": "mock-products"
+}
+
+###
+
+GET {{Integration.Api_HostAddress}}/api/jobs
+
+###
+
+GET {{Integration.Api_HostAddress}}/api/products
